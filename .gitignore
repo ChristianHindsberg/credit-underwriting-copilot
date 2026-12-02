@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+
+# Tool caches
+.ai_cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data and training files (download and prepare them, see the README)
+data/raw/
+data/processed/
+models/candidates/
+optuna/
+wandb/
+*.log
+
+# Local app state: decisions, emails and manager settings
+audit_log.csv
+audit_log.old*.csv
+audit_log.tmp
+outbox/
+settings.json
+settings.tmp
+settings_log.csv

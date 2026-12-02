@@ -1,0 +1,44 @@
+[project]
+name = "credit-copilot"
+version = "0.1.0"
+description = "Credit underwriting assistant: default-risk models on Lending Club data, SHAP reason codes, checked LLM memos and letters, and a FastAPI review app."
+readme = "README.md"
+authors = [
+    { name = "Christian Hindsberg", email = "231038414+ChristianHindsberg@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "catboost>=1.2.10",
+    "diskcache>=5.6.3",
+    "fastapi>=0.165.0",
+    "joblib>=1.6.0",
+    "lightgbm>=4.7.0",
+    "litellm>=1.111.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "optuna>=5.1.0",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "uvicorn[standard]>=0.54.0",
+    "wandb>=0.31.2",
+    "weave>=0.54.1",
+    "xgboost>=3.4.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

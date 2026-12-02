@@ -1,0 +1,62 @@
+{
+  "default": "lightgbm",
+  "choice_reason": "lightgbm is within bootstrap noise of the top validation PR AUC (xgboost, 0.3952; lightgbm 0.3948, paired gap -0.0003 to 0.0010) and is the simpler model. Its validation Brier is 0.146162 against 0.146165 for xgboost, so calibration does not favour the more complex model either.",
+  "models": [
+    {
+      "model_id": "xgboost",
+      "display_name": "XGBoost",
+      "architecture": "gradient_boosted_trees",
+      "rank": 1,
+      "val_pr_auc": 0.39517202078597335,
+      "val_roc_auc": 0.7170436924377733,
+      "thresholds": {
+        "approve_below": 0.1334,
+        "decline_above": 0.4
+      },
+      "test_pr_auc": 0.4102337118237851,
+      "test_roc_auc": 0.7279922649408653
+    },
+    {
+      "model_id": "catboost",
+      "display_name": "CatBoost",
+      "architecture": "gradient_boosted_trees",
+      "rank": 2,
+      "val_pr_auc": 0.39503101615945097,
+      "val_roc_auc": 0.7172443391611811,
+      "thresholds": {
+        "approve_below": 0.1266,
+        "decline_above": 0.4
+      },
+      "test_pr_auc": 0.41011465609655623,
+      "test_roc_auc": 0.7281472550976422
+    },
+    {
+      "model_id": "lightgbm",
+      "display_name": "LightGBM",
+      "architecture": "gradient_boosted_trees",
+      "rank": 3,
+      "val_pr_auc": 0.3948397995062409,
+      "val_roc_auc": 0.7172959111893747,
+      "thresholds": {
+        "approve_below": 0.1268,
+        "decline_above": 0.4
+      },
+      "test_pr_auc": 0.4100115612629649,
+      "test_roc_auc": 0.727918188959443
+    },
+    {
+      "model_id": "mlp",
+      "display_name": "Neural network (MLP)",
+      "architecture": "neural_network",
+      "rank": 4,
+      "val_pr_auc": 0.381328165997747,
+      "val_roc_auc": 0.7079199330100299,
+      "thresholds": {
+        "approve_below": 0.1272,
+        "decline_above": 0.4
+      },
+      "test_pr_auc": 0.3946281886259049,
+      "test_roc_auc": 0.7194716751984285
+    }
+  ]
+}

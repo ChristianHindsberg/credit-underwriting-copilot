@@ -1,0 +1,160 @@
+{
+  "model_id": "catboost",
+  "model_name": "catboost",
+  "display_name": "CatBoost",
+  "architecture": "gradient_boosted_trees",
+  "rank": 2,
+  "features": [
+    "loan_amnt",
+    "term",
+    "emp_length",
+    "annual_inc",
+    "dti",
+    "delinq_2yrs",
+    "fico_score",
+    "credit_history_years",
+    "inq_last_6mths",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "mort_acc",
+    "pub_rec_bankruptcies",
+    "loan_to_income",
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "application_type"
+  ],
+  "categorical_features": [
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "application_type"
+  ],
+  "categories": {
+    "home_ownership": [
+      "ANY",
+      "MORTGAGE",
+      "NONE",
+      "OTHER",
+      "OWN",
+      "RENT"
+    ],
+    "verification_status": [
+      "NOT VERIFIED",
+      "SOURCE VERIFIED",
+      "VERIFIED"
+    ],
+    "purpose": [
+      "CAR",
+      "CREDIT_CARD",
+      "DEBT_CONSOLIDATION",
+      "HOME_IMPROVEMENT",
+      "HOUSE",
+      "MAJOR_PURCHASE",
+      "MEDICAL",
+      "MOVING",
+      "OTHER",
+      "RENEWABLE_ENERGY",
+      "SMALL_BUSINESS",
+      "VACATION",
+      "WEDDING"
+    ],
+    "application_type": [
+      "INDIVIDUAL"
+    ]
+  },
+  "best_params": {
+    "learning_rate": 0.02053502544522556,
+    "depth": 7,
+    "l2_leaf_reg": 42.44093937067956,
+    "random_strength": 0.7634080160340607,
+    "bagging_temperature": 0.8738968545452851
+  },
+  "validation_metrics": {
+    "pr_auc": 0.39503101615945097,
+    "roc_auc": 0.7172443391611811,
+    "brier": 0.14621687849561396,
+    "ks": 0.31329562468845934,
+    "pr_auc_low": 0.3895300116761913,
+    "pr_auc_high": 0.40002621966175056,
+    "roc_auc_low": 0.7146786995510827,
+    "roc_auc_high": 0.7199536418573329,
+    "brier_low": 0.14507250967665,
+    "brier_high": 0.14722796718018658,
+    "ks_low": 0.30889294879830653,
+    "ks_high": 0.3184221673315241,
+    "brier_calibrated": 0.14524986702421694,
+    "bands": {
+      "Approve": {
+        "applicants": 49399,
+        "default_rate": 0.0755,
+        "share": 0.3035
+      },
+      "Review": {
+        "applicants": 100287,
+        "default_rate": 0.2271,
+        "share": 0.6162
+      },
+      "Decline": {
+        "applicants": 13059,
+        "default_rate": 0.5062,
+        "share": 0.0802
+      }
+    }
+  },
+  "test_metrics": {
+    "pr_auc": 0.41011465609655623,
+    "roc_auc": 0.7281472550976422,
+    "brier": 0.14314234971716888,
+    "ks": 0.32920190007736194,
+    "pr_auc_low": 0.4052695849309552,
+    "pr_auc_high": 0.4145479019742508,
+    "roc_auc_low": 0.7255657230001289,
+    "roc_auc_high": 0.7302497624989664,
+    "brier_low": 0.14226539714185427,
+    "brier_high": 0.14401359929506413,
+    "ks_low": 0.3252453928497937,
+    "ks_high": 0.3341653488564883,
+    "brier_calibrated": 0.14191589499188617,
+    "rows": 212801,
+    "default_rate": 0.20058176418343898,
+    "bands": {
+      "Approve": {
+        "applicants": 70086,
+        "default_rate": 0.0752,
+        "share": 0.3293
+      },
+      "Review": {
+        "applicants": 126942,
+        "default_rate": 0.2283,
+        "share": 0.5965
+      },
+      "Decline": {
+        "applicants": 15773,
+        "default_rate": 0.5348,
+        "share": 0.0741
+      }
+    },
+    "note": "Test was scored four times: three Colab runs on 28 Nov 2026 and one PC run on 29 Nov 2026. No choice was made from test in any run. Run 1 had a float32 bug in the MLP and logistic regression, run 2 followed their float64 refit, run 3 followed a second refit of the baselines and CatBoost's approve cut rounded down from 0.1267 to 0.1266, and run 4 followed the XGBoost rebuild on Windows. Runs 3 and 4 give identical test metrics for all four models."
+  },
+  "thresholds": {
+    "approve_below": 0.1266,
+    "decline_above": 0.4
+  },
+  "training_note": "Fitted on the train split only (2012-2014); tree models stop early on validation (2015 H1). The isotonic calibrator and band thresholds are fitted on validation predictions of this train-only model. The test split (2015 H2) is used only for reporting, in evaluate.py, never for choosing anything. It was scored more than once; see the test_metrics note.",
+  "library_versions": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "shap": "0.54.1"
+  },
+  "trained_rows": 411274,
+  "validation_rows": 162745,
+  "trained_at": "2026-11-28T05:15:04+00:00"
+}

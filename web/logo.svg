@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trident Financial">
+  <title>Trident Financial</title>
+  <g fill="#b58b2a">
+    <!-- three prongs that rise from left to right like a bar chart -->
+    <polygon points="7,41 7,31 12,25 17,31 17,41"/>
+    <polygon points="27,41 27,20 32,14 37,20 37,41"/>
+    <polygon points="47,41 47,9 52,3 57,9 57,41"/>
+    <!-- crossbar and shaft -->
+    <rect x="7" y="38" width="50" height="8" rx="1.5"/>
+    <rect x="28" y="44" width="8" height="18" rx="1.5"/>
+  </g>
+</svg>

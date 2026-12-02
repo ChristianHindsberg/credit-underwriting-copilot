@@ -1,0 +1,26 @@
+# Decision settings. Each model's approve cut comes from models/<id>/risk_curve.json at the
+# chosen risk appetite; these are the validated defaults the control panel starts from.
+bands:
+  decline_above: 0.40              # decline when the default probability is above this
+  approve_max_default_rate: 0.08   # risk appetite: highest default rate among approved loans
+overrides:
+  max_dti: 45
+  max_loan_to_income: 0.5
+llm:
+  temperature: 0.2
+  cache_dir: .ai_cache
+  # Tried in this order; when one fails or is rate limited, the next is used (via litellm).
+  models:
+    - groq/openai/gpt-oss-120b
+    - cerebras/gpt-oss-120b
+    - gemini/gemini-3.8-flash
+    - gemini/gemini-3.5-flash-lite
+paths:
+  audit_log: audit_log.csv
+  samples: sample_applicants.csv
+email:
+  from_name: Trident Financial Lending
+  from_address: decisions@example.com   # placeholder; SMTP_FROM (environment) replaces it when set
+  outbox: outbox                        # every decision email is saved here as .eml (gitignored)
+session:
+  clear_on_shutdown: true   # deletes audit_log.csv and the outbox emails when the app stops (and at the next start)

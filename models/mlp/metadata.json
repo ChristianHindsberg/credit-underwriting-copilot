@@ -1,0 +1,157 @@
+{
+  "model_id": "mlp",
+  "model_name": "mlp",
+  "display_name": "Neural network (MLP)",
+  "architecture": "neural_network",
+  "rank": 4,
+  "features": [
+    "loan_amnt",
+    "term",
+    "emp_length",
+    "annual_inc",
+    "dti",
+    "delinq_2yrs",
+    "fico_score",
+    "credit_history_years",
+    "inq_last_6mths",
+    "open_acc",
+    "pub_rec",
+    "revol_bal",
+    "revol_util",
+    "total_acc",
+    "mort_acc",
+    "pub_rec_bankruptcies",
+    "loan_to_income",
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "application_type"
+  ],
+  "categorical_features": [
+    "home_ownership",
+    "verification_status",
+    "purpose",
+    "application_type"
+  ],
+  "categories": {
+    "home_ownership": [
+      "ANY",
+      "MORTGAGE",
+      "NONE",
+      "OTHER",
+      "OWN",
+      "RENT"
+    ],
+    "verification_status": [
+      "NOT VERIFIED",
+      "SOURCE VERIFIED",
+      "VERIFIED"
+    ],
+    "purpose": [
+      "CAR",
+      "CREDIT_CARD",
+      "DEBT_CONSOLIDATION",
+      "HOME_IMPROVEMENT",
+      "HOUSE",
+      "MAJOR_PURCHASE",
+      "MEDICAL",
+      "MOVING",
+      "OTHER",
+      "RENEWABLE_ENERGY",
+      "SMALL_BUSINESS",
+      "VACATION",
+      "WEDDING"
+    ],
+    "application_type": [
+      "INDIVIDUAL"
+    ]
+  },
+  "best_params": {
+    "learning_rate_init": 0.001,
+    "max_iter": 50
+  },
+  "validation_metrics": {
+    "pr_auc": 0.381328165997747,
+    "roc_auc": 0.7079199330100299,
+    "brier": 0.14850337393858576,
+    "ks": 0.30137075780656764,
+    "pr_auc_low": 0.3764151572552667,
+    "pr_auc_high": 0.3864005494193852,
+    "roc_auc_low": 0.7051953073916839,
+    "roc_auc_high": 0.710714268346731,
+    "brier_low": 0.1473789000303436,
+    "brier_high": 0.14949191826597324,
+    "ks_low": 0.29640610986626365,
+    "ks_high": 0.3067563174748795,
+    "brier_calibrated": 0.14682429350456946,
+    "bands": {
+      "Approve": {
+        "applicants": 44981,
+        "default_rate": 0.0768,
+        "share": 0.2764
+      },
+      "Review": {
+        "applicants": 103441,
+        "default_rate": 0.2206,
+        "share": 0.6356
+      },
+      "Decline": {
+        "applicants": 14323,
+        "default_rate": 0.4776,
+        "share": 0.088
+      }
+    }
+  },
+  "test_metrics": {
+    "pr_auc": 0.3946281886259049,
+    "roc_auc": 0.7194716751984285,
+    "brier": 0.14571155253116627,
+    "ks": 0.31703654677167903,
+    "pr_auc_low": 0.38996127743244474,
+    "pr_auc_high": 0.3992777116424045,
+    "roc_auc_low": 0.7170082598326343,
+    "roc_auc_high": 0.7218319807062977,
+    "brier_low": 0.14477453155239856,
+    "brier_high": 0.14666342490767018,
+    "ks_low": 0.3126632524324163,
+    "ks_high": 0.3224693671599153,
+    "brier_calibrated": 0.1435740554456504,
+    "rows": 212801,
+    "default_rate": 0.20058176418343898,
+    "bands": {
+      "Approve": {
+        "applicants": 64936,
+        "default_rate": 0.0757,
+        "share": 0.3051
+      },
+      "Review": {
+        "applicants": 130896,
+        "default_rate": 0.2229,
+        "share": 0.6151
+      },
+      "Decline": {
+        "applicants": 16969,
+        "default_rate": 0.5063,
+        "share": 0.0797
+      }
+    },
+    "note": "Test was scored four times: three Colab runs on 28 Nov 2026 and one PC run on 29 Nov 2026. No choice was made from test in any run. Run 1 had a float32 bug in the MLP and logistic regression, run 2 followed their float64 refit, run 3 followed a second refit of the baselines and CatBoost's approve cut rounded down from 0.1267 to 0.1266, and run 4 followed the XGBoost rebuild on Windows. Runs 3 and 4 give identical test metrics for all four models."
+  },
+  "thresholds": {
+    "approve_below": 0.1272,
+    "decline_above": 0.4
+  },
+  "training_note": "Fitted on the train split only (2012-2014); tree models stop early on validation (2015 H1). The isotonic calibrator and band thresholds are fitted on validation predictions of this train-only model. The test split (2015 H2) is used only for reporting, in evaluate.py, never for choosing anything. It was scored more than once; see the test_metrics note.",
+  "library_versions": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "shap": "0.54.1"
+  },
+  "trained_rows": 200000,
+  "validation_rows": 162745,
+  "trained_at": "2026-11-28T05:15:51+00:00"
+}

@@ -1,0 +1,323 @@
+{
+  "model_id": "xgboost",
+  "display_name": "XGBoost",
+  "source": "validation only",
+  "validation_rows": 162745,
+  "validation_default_rate": 0.203509,
+  "default_thresholds": {
+    "approve_below": 0.1334,
+    "decline_above": 0.4
+  },
+  "approve_rule": "Approve below the highest cut, rounded down to 4 decimals, where the validation default rate among approved loans is at most the target (train.choose_thresholds).",
+  "decline_rule": "Decline when the calibrated probability is above the decline cut.",
+  "created_at": "2026-12-01T20:21:13+00:00",
+  "approve_rows": [
+    {
+      "target_max_default_rate": 0.04,
+      "approve_below": 0.0598,
+      "approved_count": 14240,
+      "approval_share": 0.087499,
+      "approved_default_rate": 0.039747
+    },
+    {
+      "target_max_default_rate": 0.045,
+      "approve_below": 0.0757,
+      "approved_count": 17945,
+      "approval_share": 0.110265,
+      "approved_default_rate": 0.044135
+    },
+    {
+      "target_max_default_rate": 0.05,
+      "approve_below": 0.0757,
+      "approved_count": 17945,
+      "approval_share": 0.110265,
+      "approved_default_rate": 0.044135
+    },
+    {
+      "target_max_default_rate": 0.055,
+      "approve_below": 0.0803,
+      "approved_count": 23394,
+      "approval_share": 0.143746,
+      "approved_default_rate": 0.051509
+    },
+    {
+      "target_max_default_rate": 0.06,
+      "approve_below": 0.0924,
+      "approved_count": 30766,
+      "approval_share": 0.189044,
+      "approved_default_rate": 0.058571
+    },
+    {
+      "target_max_default_rate": 0.065,
+      "approve_below": 0.0982,
+      "approved_count": 33926,
+      "approval_share": 0.208461,
+      "approved_default_rate": 0.061723
+    },
+    {
+      "target_max_default_rate": 0.07,
+      "approve_below": 0.1077,
+      "approved_count": 42753,
+      "approval_share": 0.262699,
+      "approved_default_rate": 0.069796
+    },
+    {
+      "target_max_default_rate": 0.075,
+      "approve_below": 0.1174,
+      "approved_count": 46994,
+      "approval_share": 0.288758,
+      "approved_default_rate": 0.073797
+    },
+    {
+      "target_max_default_rate": 0.08,
+      "approve_below": 0.1334,
+      "approved_count": 52852,
+      "approval_share": 0.324753,
+      "approved_default_rate": 0.078786
+    },
+    {
+      "target_max_default_rate": 0.085,
+      "approve_below": 0.1371,
+      "approved_count": 56705,
+      "approval_share": 0.348429,
+      "approved_default_rate": 0.082497
+    },
+    {
+      "target_max_default_rate": 0.09,
+      "approve_below": 0.1472,
+      "approved_count": 62571,
+      "approval_share": 0.384473,
+      "approved_default_rate": 0.087692
+    },
+    {
+      "target_max_default_rate": 0.095,
+      "approve_below": 0.1584,
+      "approved_count": 68946,
+      "approval_share": 0.423644,
+      "approved_default_rate": 0.093305
+    },
+    {
+      "target_max_default_rate": 0.1,
+      "approve_below": 0.1625,
+      "approved_count": 73943,
+      "approval_share": 0.454349,
+      "approved_default_rate": 0.09771
+    },
+    {
+      "target_max_default_rate": 0.105,
+      "approve_below": 0.1809,
+      "approved_count": 79668,
+      "approval_share": 0.489527,
+      "approved_default_rate": 0.102513
+    },
+    {
+      "target_max_default_rate": 0.11,
+      "approve_below": 0.188,
+      "approved_count": 85569,
+      "approval_share": 0.525786,
+      "approved_default_rate": 0.107948
+    },
+    {
+      "target_max_default_rate": 0.115,
+      "approve_below": 0.2,
+      "approved_count": 89187,
+      "approval_share": 0.548017,
+      "approved_default_rate": 0.111205
+    },
+    {
+      "target_max_default_rate": 0.12,
+      "approve_below": 0.2155,
+      "approved_count": 97955,
+      "approval_share": 0.601893,
+      "approved_default_rate": 0.119524
+    }
+  ],
+  "decline_rows": [
+    {
+      "decline_above": 0.3,
+      "declined_count": 32981,
+      "decline_share": 0.202654,
+      "declined_default_rate": 0.412783
+    },
+    {
+      "decline_above": 0.31,
+      "declined_count": 28641,
+      "decline_share": 0.175987,
+      "declined_default_rate": 0.428651
+    },
+    {
+      "decline_above": 0.32,
+      "declined_count": 26875,
+      "decline_share": 0.165136,
+      "declined_default_rate": 0.436205
+    },
+    {
+      "decline_above": 0.33,
+      "declined_count": 24772,
+      "decline_share": 0.152214,
+      "declined_default_rate": 0.445301
+    },
+    {
+      "decline_above": 0.34,
+      "declined_count": 24772,
+      "decline_share": 0.152214,
+      "declined_default_rate": 0.445301
+    },
+    {
+      "decline_above": 0.35,
+      "declined_count": 23503,
+      "decline_share": 0.144416,
+      "declined_default_rate": 0.450538
+    },
+    {
+      "decline_above": 0.36,
+      "declined_count": 22732,
+      "decline_share": 0.139679,
+      "declined_default_rate": 0.453634
+    },
+    {
+      "decline_above": 0.37,
+      "declined_count": 20911,
+      "decline_share": 0.128489,
+      "declined_default_rate": 0.46148
+    },
+    {
+      "decline_above": 0.38,
+      "declined_count": 18606,
+      "decline_share": 0.114326,
+      "declined_default_rate": 0.472375
+    },
+    {
+      "decline_above": 0.39,
+      "declined_count": 18492,
+      "decline_share": 0.113626,
+      "declined_default_rate": 0.472907
+    },
+    {
+      "decline_above": 0.4,
+      "declined_count": 15262,
+      "decline_share": 0.093779,
+      "declined_default_rate": 0.488992
+    },
+    {
+      "decline_above": 0.41,
+      "declined_count": 13922,
+      "decline_share": 0.085545,
+      "declined_default_rate": 0.496983
+    },
+    {
+      "decline_above": 0.42,
+      "declined_count": 10707,
+      "decline_share": 0.06579,
+      "declined_default_rate": 0.521341
+    },
+    {
+      "decline_above": 0.43,
+      "declined_count": 10707,
+      "decline_share": 0.06579,
+      "declined_default_rate": 0.521341
+    },
+    {
+      "decline_above": 0.44,
+      "declined_count": 10481,
+      "decline_share": 0.064401,
+      "declined_default_rate": 0.523233
+    },
+    {
+      "decline_above": 0.45,
+      "declined_count": 10481,
+      "decline_share": 0.064401,
+      "declined_default_rate": 0.523233
+    },
+    {
+      "decline_above": 0.46,
+      "declined_count": 8062,
+      "decline_share": 0.049538,
+      "declined_default_rate": 0.54391
+    },
+    {
+      "decline_above": 0.47,
+      "declined_count": 8062,
+      "decline_share": 0.049538,
+      "declined_default_rate": 0.54391
+    },
+    {
+      "decline_above": 0.48,
+      "declined_count": 6390,
+      "decline_share": 0.039264,
+      "declined_default_rate": 0.561502
+    },
+    {
+      "decline_above": 0.49,
+      "declined_count": 6390,
+      "decline_share": 0.039264,
+      "declined_default_rate": 0.561502
+    },
+    {
+      "decline_above": 0.5,
+      "declined_count": 6390,
+      "decline_share": 0.039264,
+      "declined_default_rate": 0.561502
+    },
+    {
+      "decline_above": 0.51,
+      "declined_count": 6013,
+      "decline_share": 0.036947,
+      "declined_default_rate": 0.564943
+    },
+    {
+      "decline_above": 0.52,
+      "declined_count": 6013,
+      "decline_share": 0.036947,
+      "declined_default_rate": 0.564943
+    },
+    {
+      "decline_above": 0.53,
+      "declined_count": 4407,
+      "decline_share": 0.027079,
+      "declined_default_rate": 0.579986
+    },
+    {
+      "decline_above": 0.54,
+      "declined_count": 3669,
+      "decline_share": 0.022544,
+      "declined_default_rate": 0.588989
+    },
+    {
+      "decline_above": 0.55,
+      "declined_count": 2164,
+      "decline_share": 0.013297,
+      "declined_default_rate": 0.620148
+    },
+    {
+      "decline_above": 0.56,
+      "declined_count": 2164,
+      "decline_share": 0.013297,
+      "declined_default_rate": 0.620148
+    },
+    {
+      "decline_above": 0.57,
+      "declined_count": 2164,
+      "decline_share": 0.013297,
+      "declined_default_rate": 0.620148
+    },
+    {
+      "decline_above": 0.58,
+      "declined_count": 2157,
+      "decline_share": 0.013254,
+      "declined_default_rate": 0.620306
+    },
+    {
+      "decline_above": 0.59,
+      "declined_count": 1196,
+      "decline_share": 0.007349,
+      "declined_default_rate": 0.652174
+    },
+    {
+      "decline_above": 0.6,
+      "declined_count": 1196,
+      "decline_share": 0.007349,
+      "declined_default_rate": 0.652174
+    }
+  ]
+}

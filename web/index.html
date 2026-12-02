@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trident Financial · Credit Underwriting Copilot</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="logo.svg" alt="" class="brand-logo">
+      <div>
+        <h1>Trident Financial</h1>
+        <p>Credit Underwriting Copilot</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="single">Single applicant</button>
+      <button class="tab" data-view="batch">Batch</button>
+      <button class="tab" data-view="panel">Control panel</button>
+    </nav>
+  </header>
+  <div class="gold-rule"></div>
+
+  <!-- Screen 1 and 2: one applicant, then its result -->
+  <main id="single" class="view">
+    <div class="page-heading">
+      <h2>Score one applicant</h2>
+      <p>Enter the application as received. The model only sees information known at application time.</p>
+    </div>
+
+    <section class="card model-card">
+      <div class="model-text">
+        <h3>Model</h3>
+        <p class="muted">The top 4 models on validation PR AUC. The default is preselected.</p>
+      </div>
+      <label>Model used for scoring<select id="model-single" class="model-select"></select></label>
+    </section>
+
+    <section class="card examples">
+      <div class="examples-text">
+        <h3>Load an example</h3>
+        <p class="muted">Real applicants from the 2015 test set, one per band.</p>
+      </div>
+      <div id="example-buttons" class="button-row"></div>
+    </section>
+
+    <form id="applicant-form" class="card">
+      <h3>Application</h3>
+      <input type="hidden" name="id">
+
+      <div class="group">
+        <h4>Loan</h4>
+        <div class="field-grid">
+          <label>Application date<input name="issue_d" placeholder="YYYY-MM-DD" required></label>
+          <label>Loan amount ($)<input name="loan_amnt" type="number" step="any" required></label>
+          <label>Term
+            <select name="term"><option>36 months</option><option>60 months</option></select>
+          </label>
+          <label>Purpose
+            <select name="purpose">
+              <option>debt_consolidation</option><option>credit_card</option><option>home_improvement</option>
+              <option>major_purchase</option><option>small_business</option><option>car</option>
+              <option>medical</option><option>moving</option><option>vacation</option><option>house</option>
+              <option>wedding</option><option>renewable_energy</option><option>educational</option><option>other</option>
+            </select>
+          </label>
+          <label>Application type
+            <select name="application_type"><option>Individual</option><option>Joint App</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h4>Borrower</h4>
+        <div class="field-grid">
+          <label>Employment length
+            <select name="emp_length">
+              <option value="">Not reported</option><option>&lt; 1 year</option><option>1 year</option><option>2 years</option><option>3 years</option>
+              <option>4 years</option><option>5 years</option><option>6 years</option><option>7 years</option>
+              <option>8 years</option><option>9 years</option><option>10+ years</option>
+            </select>
+          </label>
+          <label>Home ownership
+            <select name="home_ownership"><option>MORTGAGE</option><option>RENT</option><option>OWN</option><option>OTHER</option></select>
+          </label>
+          <label>Annual income ($)<input name="annual_inc" type="number" step="any"></label>
+          <label>Income verification
+            <select name="verification_status"><option>Not Verified</option><option>Source Verified</option><option>Verified</option></select>
+          </label>
+          <label>Debt-to-income (%)<input name="dti" type="number" step="any"></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h4>Credit history</h4>
+        <div class="field-grid">
+          <label>FICO low<input name="fico_range_low" type="number"></label>
+          <label>FICO high<input name="fico_range_high" type="number"></label>
+          <label>Earliest credit line<input name="earliest_cr_line" placeholder="Mar-2001"></label>
+          <label>Inquiries, last 6 months<input name="inq_last_6mths" type="number"></label>
+          <label>Delinquencies, 2 years<input name="delinq_2yrs" type="number"></label>
+          <label>Open accounts<input name="open_acc" type="number"></label>
+          <label>Total accounts<input name="total_acc" type="number"></label>
+          <label>Public records<input name="pub_rec" type="number"></label>
+          <label>Public record bankruptcies<input name="pub_rec_bankruptcies" type="number"></label>
+          <label>Revolving balance ($)<input name="revol_bal" type="number" step="any"></label>
+          <label>Revolving utilisation (%)<input name="revol_util" type="number" step="any"></label>
+          <label>Mortgage accounts<input name="mort_acc" type="number"></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h4>Contact</h4>
+        <div class="field-grid">
+          <label class="wide">Applicant email (optional)<input name="email" type="email" placeholder="name@example.com"></label>
+          <p class="muted contact-note">Used only for the decision email after you accept or override. The model never sees it.</p>
+        </div>
+      </div>
+
+      <div class="button-row actions">
+        <button type="submit" class="btn primary">Run assessment</button>
+        <button type="reset" class="btn ghost">Clear form</button>
+        <span id="run-status" class="muted">Runs the model, the decision rules and one LLM call. Takes a few seconds.</span>
+      </div>
+    </form>
+
+    <section id="result" hidden>
+      <div class="page-heading">
+        <h2>Assessment result</h2>
+        <p id="result-subtitle"></p>
+      </div>
+      <div class="columns">
+        <div class="column left">
+          <div class="card">
+            <div class="summary-top">
+              <div>
+                <div class="label">Default probability</div>
+                <div id="probability" class="probability"></div>
+              </div>
+              <span id="band-badge" class="badge"></span>
+            </div>
+            <div class="label">Scored by</div>
+            <p id="model-used"></p>
+            <div class="label">Settings used</div>
+            <p id="settings-used"></p>
+            <div class="label">Rule fired</div>
+            <p id="rule-fired"></p>
+            <div class="label">Policy overrides</div>
+            <p id="overrides"></p>
+          </div>
+          <div class="card">
+            <h3>Top 3 reasons</h3>
+            <p class="muted">Features pushing this applicant's score most towards default (SHAP).</p>
+            <div id="reasons"></div>
+          </div>
+        </div>
+        <div class="column right" id="single-detail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screen 3: batch -->
+  <main id="batch" class="view" hidden>
+    <div class="page-heading">
+      <h2>Score a batch</h2>
+      <p>Upload a CSV with one applicant per row (same columns as the single form, plus an optional <code>email</code> column for the decision email). Click a row to read its memo or letter.</p>
+    </div>
+
+    <section class="card upload">
+      <label class="file-picker">
+        <span class="btn secondary">Choose CSV file</span>
+        <input id="batch-file" type="file" accept=".csv">
+        <span id="file-name" class="muted">No file chosen</span>
+      </label>
+      <label class="model-inline">Model
+        <select id="model-batch" class="model-select"></select>
+      </label>
+      <button id="batch-run" class="btn primary">Score batch</button>
+      <a id="batch-download" class="btn ghost" href="/batch/download" hidden>Download results CSV</a>
+    </section>
+
+    <section id="batch-results" class="card" hidden>
+      <div class="card-header">
+        <h3>Results</h3>
+        <span id="batch-summary" class="muted"></span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Applicant ID</th><th>Default probability</th><th>Band</th><th>Rule fired</th><th>Top reason</th></tr>
+        </thead>
+        <tbody id="batch-rows"></tbody>
+      </table>
+    </section>
+
+    <div id="batch-detail"></div>
+  </main>
+
+  <!-- Screen 4: manager control panel -->
+  <main id="panel" class="view" hidden>
+    <div class="page-heading">
+      <h2>Control panel</h2>
+      <p>For the credit manager. Changes apply to every new score; results already scored keep the band they were scored with. Every change is saved as a new settings version and logged with your reason.</p>
+    </div>
+
+    <div id="pin-banner" class="banner" hidden>No manager PIN set: anyone on this computer can change settings (local demo)</div>
+    <p id="panel-version" class="muted"></p>
+
+    <section class="card">
+      <h3>Risk appetite</h3>
+      <p class="muted">The highest default rate you accept among approved loans, measured on the validation split. Each model gets the approve cut that meets this target on its own validation scores.</p>
+      <label>Target maximum default rate among approved: <span id="appetite-value" class="slider-value"></span>
+        <input id="risk-appetite" type="range" min="0.04" max="0.12" step="0.005">
+      </label>
+      <label class="inline-select">Default model (preselected for scoring)
+        <select id="default-model" class="model-select"></select>
+      </label>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-label">Approve cut</div><div id="stat-cut" class="stat-number"></div></div>
+        <div class="stat"><div class="stat-label">Validation approval share</div><div id="stat-share" class="stat-number"></div></div>
+        <div class="stat"><div class="stat-label">Default rate among approved</div><div id="stat-rate" class="stat-number"></div></div>
+      </div>
+      <table class="cut-table">
+        <thead><tr><th>Model</th><th>Approve cut</th><th>Approval share</th><th>Default rate among approved</th></tr></thead>
+        <tbody id="cut-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>Decline cut</h3>
+      <p class="muted">Applicants above this probability are put in Decline (one cut for every model). It must stay above every model's approve cut.</p>
+      <label>Decline when the probability is above: <span id="decline-value" class="slider-value"></span>
+        <input id="decline-cut" type="range" min="0.30" max="0.60" step="0.01">
+      </label>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-label">Validation share declined</div><div id="stat-decline-share" class="stat-number"></div></div>
+        <div class="stat"><div class="stat-label">Default rate among declined</div><div id="stat-decline-rate" class="stat-number"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Override limits and switches</h3>
+      <p class="muted">An applicant above either limit is always sent to Review.</p>
+      <div class="field-grid panel-grid">
+        <label>Maximum DTI (30 to 60)<input id="max-dti" type="number" min="30" max="60" step="1"></label>
+        <label>Maximum loan-to-income (0.2 to 1.0)<input id="max-lti" type="number" min="0.2" max="1.0" step="0.05"></label>
+      </div>
+      <label class="check"><input id="use-llm" type="checkbox"> LLM text (off = fixed templates only, no provider calls)</label>
+      <label class="check"><input id="send-email" type="checkbox"> Real email sending (off = outbox only, even when SMTP is set up)</label>
+      <label class="check"><input id="clear-on-shutdown" type="checkbox"> Clear decision records (audit log and outbox) when the app stops</label>
+    </section>
+
+    <section class="card">
+      <h3>Save</h3>
+      <div class="field-grid panel-grid">
+        <label class="wide">Reason for change (required)<input id="change-reason" maxlength="300" placeholder="For example: tighter appetite after Q3 losses"></label>
+        <label id="pin-label">Manager PIN<input id="manager-pin" type="password" autocomplete="off"></label>
+      </div>
+      <div class="button-row">
+        <button id="save-settings" class="btn primary" type="button">Save settings</button>
+        <button id="reset-settings" class="btn secondary" type="button">Reset to validated defaults</button>
+        <span id="panel-status" class="decision-status"></span>
+      </div>
+      <p class="muted reset-note">Reset puts every setting back to config.yaml, including the switches: this also turns real email sending and LLM text back on.</p>
+      <p class="muted">Not adjustable here: a person reviews every decision, the ECOA reasons in decline letters are inserted by code, and every LLM text goes through the text checker.</p>
+    </section>
+
+    <section class="card">
+      <h3>Recent changes</h3>
+      <table>
+        <thead><tr><th>Time</th><th>Version</th><th>Setting</th><th>Old</th><th>New</th><th>Reason</th></tr></thead>
+        <tbody id="change-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

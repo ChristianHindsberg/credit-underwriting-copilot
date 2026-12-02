@@ -1,0 +1,4 @@
+id,issue_d,loan_amnt,term,emp_length,home_ownership,annual_inc,verification_status,purpose,dti,delinq_2yrs,fico_range_low,fico_range_high,earliest_cr_line,inq_last_6mths,open_acc,pub_rec,revol_bal,revol_util,total_acc,mort_acc,pub_rec_bankruptcies,application_type,default,example_band,is_example,model_probability
+66545654,2015-12-01,6000.0, 36 months,,OWN,42000.0,Not Verified,debt_consolidation,4.26,0.0,810.0,814.0,Mar-1967,0.0,9.0,0.0,5878.0,13.5,19.0,2.0,0.0,Individual,0,Approve,1,0.0414
+57364451,2015-07-01,3500.0, 36 months,10+ years,RENT,33549.0,Not Verified,major_purchase,13.02,0.0,690.0,694.0,Oct-1985,3.0,9.0,0.0,8124.0,45.0,11.0,0.0,0.0,Individual,0,Review,1,0.2562
+59261720,2015-09-01,20000.0, 60 months,9 years,RENT,63400.0,Verified,other,11.19,1.0,665.0,669.0,May-2011,2.0,12.0,0.0,5736.0,30.0,14.0,0.0,0.0,Individual,1,Decline,1,0.5961

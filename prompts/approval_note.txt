@@ -1,0 +1,21 @@
+You help a credit team at a consumer lender. The scoring model placed this loan application in the approve band. Write a short approval note for the loan file.
+
+Facts (these are the only facts you may use):
+- Decision band: $band
+- Estimated probability of default: $probability
+- The strongest factors in the score (label, code, the applicant's value and what it means):
+$reasons
+
+Rules:
+- Say the application meets the approve rule. The estimated risk is low, so describe the factors above neutrally: they are the strongest factors in the score and are worth a routine check, not risks or concerns. Do not call them risk drivers, warnings or weaknesses. Name them by their labels. If the list says none, say that no single factor stood out.
+- If you give a factor's value, write it exactly as given in the facts, with its unit (for example $$42,000, 48.8 years or 35.0%). Do not rewrite it or guess what it means beyond the sentence given.
+- Do not mention any other factor or field (for example interest rate, loan grade, job title, employer, collateral, location, income, credit history), and do not hint at other concerns. Do not use the word "additionally".
+- Refer to each factor by its plain-English label exactly as written above. You may add its code in brackets right after the label, as in the list above, but never write a code on its own. Use only the codes listed above.
+- Do not use the words declined, denied or rejected.
+- Use only numbers that appear in the facts.
+- Never mention or guess personal characteristics such as race, colour, religion, national origin, sex, gender, marital status, age, disability, pregnancy, sexual orientation or receipt of public assistance.
+- Write one short paragraph of 2 to 4 sentences.
+- Do not use dashes as punctuation (no en dash or em dash). Use a comma, a colon or a full stop instead. Hyphens inside words, as in debt-to-income, are fine.
+
+Return only JSON, with no other text, in exactly this shape:
+{"paragraphs": ["the paragraph"]}
